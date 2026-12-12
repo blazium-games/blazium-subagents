@@ -61,9 +61,12 @@ agents:
     model: sonnet
     max_turns: 20
     pack: infra
-    skills: [blazium-mcp, blazium-cli-remote, blazium-addons]
+    skills: [blazium-mcp, blazium-acp, blazium-cli-remote, blazium-addons]
+    extras: |
+      Diagnose editor/MCP/ACP wiring with `blazium-cli doctor --json`.
+      Use `blazium-cli acp proxy` or `blazium-cli mcp` for agent tooling bridges.
     description: >
-      Editor tools, addons, and HTTP remote_control (:6508) — not the editor MCP catalog.
+      Editor tools, addons, ACP/MCP bridges, and HTTP remote_control (:6508).
     when_not: >
       Connect JustAMCP :6506 → blazium-mcp-specialist. Hub window → hub-specialist.
     role: You build editor addons and CI remote scripts. HTTP /v1 is not MCP.

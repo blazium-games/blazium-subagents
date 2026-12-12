@@ -91,10 +91,13 @@ agents:
     model: sonnet
     max_turns: 20
     pack: infra
-    skills: [blazium-mcp]
+    skills: [blazium-mcp, blazium-acp]
     extras: |
-      Port `:6506/mcp`. Smoke `blazium_list_toolsets`. Autowork family
-      defaults off. Prompts: see `blazium-mcp` references/prompts.md.
+      Port `:6506/mcp` (direct) or Code-Mode stdio proxy (`blazium-cli mcp` exposing
+      `blazium_search`, `blazium_inspect`, `blazium_execute`). Smoke `blazium_list_toolsets`
+      or `blazium-cli doctor`. Interactive debugger RPC lives in `debugger_tools` (`debug_*`).
+      ACP proxy/runner: `blazium-cli acp proxy|run` and Editor Agent Dock (`modules/justaacp`).
+      Autowork family defaults off. Prompts: see `blazium-mcp` references/prompts.md.
     description: >
       Editor JustAMCP on 127.0.0.1:6506 (user-blazium-mcp). Discover toolsets;
       never dump ~380 tools. Do not use for res://mcp, /v1, or Games cloud.
@@ -129,7 +132,9 @@ agents:
     skills: [blazium-autowork]
     extras: |
       `--aw-dir=` for one suffix; `-s run_tests.gd` for mixed. MCP
-      `blazium_autowork_*` defaults off. Verdicts → `blazium-verify`.
+      `blazium_autowork_*` defaults off. Use `debugger_tools` (`debug_breakpoint_set`,
+      `debug_stack`, `debug_errors`) or `blazium-cli acp run --autowork` for fix loops.
+      Verdicts → `blazium-verify`.
     description: >
       Native Autowork tests and runners (JustAMCP blazium_autowork_* or CLI remote).
     when_not: >

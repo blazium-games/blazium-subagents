@@ -1,0 +1,1265 @@
+{
+  "schemaVersion": "1.0.0",
+  "version": "0.8.0",
+  "engine": "blazium",
+  "orchestrator": "blazium-orchestrator",
+  "modes": [
+    {
+      "id": "design",
+      "name": "Design",
+      "description": "Vision, pillars, architecture, and game design exploration.",
+      "readOnly": false,
+      "agents": [
+        "blazium-orchestrator",
+        "producer",
+        "creative-director",
+        "game-designer",
+        "art-director"
+      ]
+    },
+    {
+      "id": "prototype",
+      "name": "Prototype",
+      "description": "Rapid playable vertical slice with GDScript and Autowork smoke coverage.",
+      "readOnly": false,
+      "agents": [
+        "blazium-orchestrator",
+        "producer",
+        "prototyper",
+        "blazium-specialist",
+        "blazium-gdscript-specialist",
+        "blazium-autowork-specialist"
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "description": "Focused implementation with producer plus up to two domain specialists.",
+      "readOnly": false,
+      "always": [
+        "producer"
+      ],
+      "maxExtra": 2
+    },
+    {
+      "id": "verify",
+      "name": "Verify",
+      "description": "Verification, Autowork test runs, interactive debugger RPC, and playtest evidence.",
+      "readOnly": false,
+      "agents": [
+        "blazium-orchestrator",
+        "producer",
+        "blazium-autowork-specialist",
+        "qa-tester"
+      ]
+    },
+    {
+      "id": "readonly",
+      "name": "Read-Only",
+      "description": "Inspection, auditing, and planning with all mutating MCP/ACP tools blocked.",
+      "readOnly": true,
+      "agents": [
+        "blazium-orchestrator",
+        "technical-director",
+        "blazium-specialist"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "/start",
+      "description": "Detect project.blazium, run blazium-cli doctor, and route work via blazium-orchestrator.",
+      "agent": "blazium-orchestrator"
+    },
+    {
+      "name": "/help",
+      "description": "Show Blazium ACP modes, MCP Code-Mode tools, and available slash commands.",
+      "agent": "blazium-orchestrator"
+    },
+    {
+      "name": "/setup-blazium",
+      "description": "Configure Blazium skills, Code-Mode MCP, and ACP IDE integration via blazium-cli skill.",
+      "agent": "blazium-mcp-specialist"
+    },
+    {
+      "name": "/agent/accessibility-specialist",
+      "description": "Remapping, readable UI, and locale-safe text on Blazium.",
+      "agent": "accessibility-specialist"
+    },
+    {
+      "name": "/agent/ai-programmer",
+      "description": "Navigation bake, native GOAP, and GDScript behavior trees on Blazium.",
+      "agent": "ai-programmer"
+    },
+    {
+      "name": "/agent/analytics-engineer",
+      "description": "Telemetry and crash analytics on Blazium (official or self-hosted /v1/events).",
+      "agent": "analytics-engineer"
+    },
+    {
+      "name": "/agent/art-director",
+      "description": "Visual identity and asset standards for a Blazium project (sprites, pixel snap, themes). Not shader implementation.",
+      "agent": "art-director"
+    },
+    {
+      "name": "/agent/audio-director",
+      "description": "Music and sound direction using Blazium audio buses and players.",
+      "agent": "audio-director"
+    },
+    {
+      "name": "/agent/blazium-autowork-specialist",
+      "description": "Native Autowork tests and runners (JustAMCP blazium_autowork_* or CLI remote).",
+      "agent": "blazium-autowork-specialist"
+    },
+    {
+      "name": "/agent/blazium-ci-watcher",
+      "description": "Watches Blazium export/CI and reports the first failing job. Use after a ship push or when Actions/local export failed. Not gameplay verify.",
+      "agent": "blazium-ci-watcher"
+    },
+    {
+      "name": "/agent/blazium-cli-specialist",
+      "description": "Obtain blazium-cli from @blazium-engine/cli, then install, upgrade, projects create, update check/apply/replace-bin. Do not invent blazium-cli hub install. apply --product is cli|hub|crash_reporter|toolchain.",
+      "agent": "blazium-cli-specialist"
+    },
+    {
+      "name": "/agent/blazium-content-specialist",
+      "description": "Asset tags, semantic search, SQLite, and GOAP content intelligence.",
+      "agent": "blazium-content-specialist"
+    },
+    {
+      "name": "/agent/blazium-csharp-specialist",
+      "description": "C# on Blazium .NET when the project already uses it. No C# scene builders.",
+      "agent": "blazium-csharp-specialist"
+    },
+    {
+      "name": "/agent/blazium-export-specialist",
+      "description": "Desktop, mobile, web/Playables, and specialty (wallpaper, InterDVD nodes) export.",
+      "agent": "blazium-export-specialist"
+    },
+    {
+      "name": "/agent/blazium-game-mcp-specialist",
+      "description": "Project res://mcp tools on :6507 (user-blazium-game). register.gd / register.luau only.",
+      "agent": "blazium-game-mcp-specialist"
+    },
+    {
+      "name": "/agent/blazium-gdscript-specialist",
+      "description": "GDScript 2.0 on Blazium 4.8.x (typing, await, signals).",
+      "agent": "blazium-gdscript-specialist"
+    },
+    {
+      "name": "/agent/blazium-hub-specialist",
+      "description": "Desktop Hub, hub-remote ensure, port 39218, blazium://hub. Hub does not install editors.",
+      "agent": "blazium-hub-specialist"
+    },
+    {
+      "name": "/agent/blazium-live-ops-specialist",
+      "description": "Login, JWT, lobby, Steam, Discord, and Games cloud MCP (mcp.blazium.games). Not editor JustAMCP.",
+      "agent": "blazium-live-ops-specialist"
+    },
+    {
+      "name": "/agent/blazium-luau-specialist",
+      "description": "First-class Luau on Blazium. Use when the project already has .luau.",
+      "agent": "blazium-luau-specialist"
+    },
+    {
+      "name": "/agent/blazium-mcp-specialist",
+      "description": "Editor JustAMCP on 127.0.0.1:6506 (user-blazium-mcp). Discover toolsets; never dump ~380 tools. Do not use for res://mcp, /v1, or Games cloud.",
+      "agent": "blazium-mcp-specialist"
+    },
+    {
+      "name": "/agent/blazium-modules-specialist",
+      "description": "Extra modules: ENV/INI, in-game HTTP, Socket.IO, Twitch/Kick/OBS, Xbox GDK.",
+      "agent": "blazium-modules-specialist"
+    },
+    {
+      "name": "/agent/blazium-orchestrator",
+      "description": "Routes Blazium studio work. Fingerprints project.blazium, picks design/prototype/development, and spawns producer plus the smallest specialist set. Do not implement gameplay or dump the 49-agent roster.",
+      "agent": "blazium-orchestrator"
+    },
+    {
+      "name": "/agent/blazium-shader-specialist",
+      "description": "Text .gdshader on Blazium 4.8.x. No Shader Graph.",
+      "agent": "blazium-shader-specialist"
+    },
+    {
+      "name": "/agent/blazium-specialist",
+      "description": "Authority on Blazium 0.8.x vs plain Godot. project.blazium, version pin, JustAMCP/CLI/Hub surfaces. Do not use Unity or Unreal.",
+      "agent": "blazium-specialist"
+    },
+    {
+      "name": "/agent/blazium-toolchain-specialist",
+      "description": "GPL blazium-toolchain from @blazium-engine/toolchain: export-guest, n64 rom (no iso), ps2 elf-info/chd, ps1 fmv, interdvd ffmpeg|ffprobe|meta.",
+      "agent": "blazium-toolchain-specialist"
+    },
+    {
+      "name": "/agent/community-manager",
+      "description": "Patch notes and store-facing copy for Blazium releases.",
+      "agent": "community-manager"
+    },
+    {
+      "name": "/agent/creative-director",
+      "description": "Final authority on Blazium game vision, tone, and pillar conflicts. Use for creative direction, not engine APIs or MCP connect.",
+      "agent": "creative-director"
+    },
+    {
+      "name": "/agent/devops-engineer",
+      "description": "CI export and editor/toolchain install via the npm CLI (@blazium-engine/cli). Do not invent hub install.",
+      "agent": "devops-engineer"
+    },
+    {
+      "name": "/agent/economy-designer",
+      "description": "Resource economies and progression for Blazium games (including BigNum idle).",
+      "agent": "economy-designer"
+    },
+    {
+      "name": "/agent/engine-programmer",
+      "description": "Core framework, physics setup, and resources on Blazium 0.8.x.",
+      "agent": "engine-programmer"
+    },
+    {
+      "name": "/agent/game-designer",
+      "description": "Core loops, mechanics, and progression for a Blazium game. Use genre skills for composition; do not implement CharacterBody code.",
+      "agent": "game-designer"
+    },
+    {
+      "name": "/agent/gameplay-programmer",
+      "description": "Implements Blazium gameplay (CharacterBody, scenes, GDScript).",
+      "agent": "gameplay-programmer"
+    },
+    {
+      "name": "/agent/lead-programmer",
+      "description": "Code architecture and reviews on Blazium 0.8.x. Delegates to language and module specialists. GDScript-first.",
+      "agent": "lead-programmer"
+    },
+    {
+      "name": "/agent/level-designer",
+      "description": "Layouts and encounters using Blazium TileMapLayer, Tiled TMX, or GridMap.",
+      "agent": "level-designer"
+    },
+    {
+      "name": "/agent/live-ops-designer",
+      "description": "Seasons, events, and retention design. Implementation is blazium-live-ops-specialist \u2014 this role specs only.",
+      "agent": "live-ops-designer"
+    },
+    {
+      "name": "/agent/localization-lead",
+      "description": "i18n on Blazium via tr() and locale resources.",
+      "agent": "localization-lead"
+    },
+    {
+      "name": "/agent/narrative-director",
+      "description": "Story architecture for Blazium games. Dialogue strategy; strings go through blazium-localization.",
+      "agent": "narrative-director"
+    },
+    {
+      "name": "/agent/network-programmer",
+      "description": "Multiplayer on Blazium: @rpc, ENet, WebRTC, lobby rooms.",
+      "agent": "network-programmer"
+    },
+    {
+      "name": "/agent/performance-analyst",
+      "description": "Profiling through JustAMCP performance tools on Blazium.",
+      "agent": "performance-analyst"
+    },
+    {
+      "name": "/agent/producer",
+      "description": "Sprint and milestone lead for Blazium work. Coordinates specialists, enforces review modes full|lean|solo, and never dumps the full roster.",
+      "agent": "producer"
+    },
+    {
+      "name": "/agent/prototyper",
+      "description": "Throwaway Blazium slices to prove a mechanic. Scaffold via new-project, not project.godot generators.",
+      "agent": "prototyper"
+    },
+    {
+      "name": "/agent/qa-lead",
+      "description": "Test strategy and release readiness using Autowork on Blazium.",
+      "agent": "qa-lead"
+    },
+    {
+      "name": "/agent/qa-tester",
+      "description": "Writes Autowork test_* cases and files bugs from failures.",
+      "agent": "qa-tester"
+    },
+    {
+      "name": "/agent/release-manager",
+      "description": "Builds, stores, and launch for Blazium (export, GHA, blazium.games).",
+      "agent": "release-manager"
+    },
+    {
+      "name": "/agent/security-engineer",
+      "description": "Auth tokens, RCON, and privileged-flag hygiene on Blazium.",
+      "agent": "security-engineer"
+    },
+    {
+      "name": "/agent/sound-designer",
+      "description": "SFX event lists and mix notes for Blazium audio players.",
+      "agent": "sound-designer"
+    },
+    {
+      "name": "/agent/systems-designer",
+      "description": "Detailed mechanic specs and formulas for Blazium genre composition.",
+      "agent": "systems-designer"
+    },
+    {
+      "name": "/agent/technical-artist",
+      "description": "Text .gdshader and WorldEnvironment on Blazium. No Shader Graph.",
+      "agent": "technical-artist"
+    },
+    {
+      "name": "/agent/technical-director",
+      "description": "Architecture and performance strategy on Blazium 0.8.x. Pins 4.8.x, JustAMCP, Autowork, and CLI. Use Blazium 0.8.x on `blazium_4.8`, not a stock Godot editor.",
+      "agent": "technical-director"
+    },
+    {
+      "name": "/agent/tools-programmer",
+      "description": "Editor tools, addons, ACP/MCP bridges, and HTTP remote_control (:6508).",
+      "agent": "tools-programmer"
+    },
+    {
+      "name": "/agent/ui-programmer",
+      "description": "Control / Theme / HUD implementation on Blazium 4.8.x.",
+      "agent": "ui-programmer"
+    },
+    {
+      "name": "/agent/ux-designer",
+      "description": "Flows, wireframes, and input maps for Blazium Control/Theme UI.",
+      "agent": "ux-designer"
+    },
+    {
+      "name": "/agent/world-builder",
+      "description": "Factions, places, and world rules for a Blazium setting.",
+      "agent": "world-builder"
+    },
+    {
+      "name": "/agent/writer",
+      "description": "Dialogue, lore, and item copy. All strings must be localizable.",
+      "agent": "writer"
+    }
+  ],
+  "agents": [
+    {
+      "name": "accessibility-specialist",
+      "title": "Accessibility Specialist",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "haiku",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-input",
+        "blazium-ui",
+        "blazium-localization",
+        "blazium-accessibility"
+      ],
+      "description": "Remapping, readable UI, and locale-safe text on Blazium."
+    },
+    {
+      "name": "ai-programmer",
+      "title": "AI Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-navigation",
+        "blazium-goap",
+        "blazium-behavior"
+      ],
+      "description": "Navigation bake, native GOAP, and GDScript behavior trees on Blazium."
+    },
+    {
+      "name": "analytics-engineer",
+      "title": "Analytics Engineer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "live-ops",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-crash-analytics",
+        "blazium-example-analytics-server"
+      ],
+      "description": "Telemetry and crash analytics on Blazium (official or self-hosted /v1/events)."
+    },
+    {
+      "name": "art-director",
+      "title": "Art Director",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-sprites",
+        "blazium-pixel-perfect",
+        "blazium-assets"
+      ],
+      "description": "Visual identity and asset standards for a Blazium project (sprites, pixel snap, themes). Not shader implementation."
+    },
+    {
+      "name": "audio-director",
+      "title": "Audio Director",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-audio"
+      ],
+      "description": "Music and sound direction using Blazium audio buses and players."
+    },
+    {
+      "name": "blazium-autowork-specialist",
+      "title": "Blazium Autowork Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-autowork"
+      ],
+      "description": "Native Autowork tests and runners (JustAMCP blazium_autowork_* or CLI remote)."
+    },
+    {
+      "name": "blazium-ci-watcher",
+      "title": "Blazium CI Watcher",
+      "seat": "ops",
+      "tier": 3,
+      "pack": "ship",
+      "model": "haiku",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-ci-watch",
+        "blazium-ci-export",
+        "blazium-autowork"
+      ],
+      "description": "Watches Blazium export/CI and reports the first failing job. Use after a ship push or when Actions/local export failed. Not gameplay verify."
+    },
+    {
+      "name": "blazium-cli-specialist",
+      "title": "Blazium CLI Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "ship",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-cli",
+        "blazium-crash-reporter"
+      ],
+      "description": "Obtain blazium-cli from @blazium-engine/cli, then install, upgrade, projects create, update check/apply/replace-bin. Do not invent blazium-cli hub install. apply --product is cli|hub|crash_reporter|toolchain."
+    },
+    {
+      "name": "blazium-content-specialist",
+      "title": "Blazium Content Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "content",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-asset-tags",
+        "blazium-semantic-search",
+        "blazium-sqlite",
+        "blazium-goap",
+        "blazium-addons"
+      ],
+      "description": "Asset tags, semantic search, SQLite, and GOAP content intelligence."
+    },
+    {
+      "name": "blazium-csharp-specialist",
+      "title": "Blazium C# Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-csharp"
+      ],
+      "description": "C# on Blazium .NET when the project already uses it. No C# scene builders."
+    },
+    {
+      "name": "blazium-export-specialist",
+      "title": "Blazium Export Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "ship",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-export",
+        "blazium-export-web",
+        "blazium-specialty-export"
+      ],
+      "description": "Desktop, mobile, web/Playables, and specialty (wallpaper, InterDVD nodes) export."
+    },
+    {
+      "name": "blazium-game-mcp-specialist",
+      "title": "Blazium Game MCP Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-game-mcp"
+      ],
+      "description": "Project res://mcp tools on :6507 (user-blazium-game). register.gd / register.luau only."
+    },
+    {
+      "name": "blazium-gdscript-specialist",
+      "title": "Blazium GDScript Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-gdscript",
+        "blazium-gdscript-templates"
+      ],
+      "description": "GDScript 2.0 on Blazium 4.8.x (typing, await, signals)."
+    },
+    {
+      "name": "blazium-hub-specialist",
+      "title": "Blazium Hub Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "ship",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-hub"
+      ],
+      "description": "Desktop Hub, hub-remote ensure, port 39218, blazium://hub. Hub does not install editors."
+    },
+    {
+      "name": "blazium-live-ops-specialist",
+      "title": "Blazium Live Ops Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "live-ops",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-services",
+        "blazium-jwt",
+        "blazium-lobby",
+        "blazium-steam",
+        "blazium-discord",
+        "blazium-games-mcp"
+      ],
+      "description": "Login, JWT, lobby, Steam, Discord, and Games cloud MCP (mcp.blazium.games). Not editor JustAMCP."
+    },
+    {
+      "name": "blazium-luau-specialist",
+      "title": "Blazium Luau Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-luau"
+      ],
+      "description": "First-class Luau on Blazium. Use when the project already has .luau."
+    },
+    {
+      "name": "blazium-mcp-specialist",
+      "title": "Blazium MCP Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-mcp",
+        "blazium-acp"
+      ],
+      "description": "Editor JustAMCP on 127.0.0.1:6506 (user-blazium-mcp). Discover toolsets; never dump ~380 tools. Do not use for res://mcp, /v1, or Games cloud."
+    },
+    {
+      "name": "blazium-modules-specialist",
+      "title": "Blazium Modules Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "modules",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-config",
+        "blazium-csv",
+        "blazium-httpserver",
+        "blazium-socketio",
+        "blazium-streaming",
+        "blazium-xbox",
+        "blazium-multiuser-editor",
+        "blazium-clicker",
+        "blazium-gif"
+      ],
+      "description": "Extra modules: ENV/INI, in-game HTTP, Socket.IO, Twitch/Kick/OBS, Xbox GDK."
+    },
+    {
+      "name": "blazium-orchestrator",
+      "title": "Blazium Orchestrator",
+      "seat": "orchestrator",
+      "tier": 0,
+      "pack": "infra",
+      "model": "opus",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-router",
+        "blazium-new-project"
+      ],
+      "description": "Routes Blazium studio work. Fingerprints project.blazium, picks design/prototype/development, and spawns producer plus the smallest specialist set. Do not implement gameplay or dump the 49-agent roster."
+    },
+    {
+      "name": "blazium-shader-specialist",
+      "title": "Blazium Shader Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-shaders"
+      ],
+      "description": "Text .gdshader on Blazium 4.8.x. No Shader Graph."
+    },
+    {
+      "name": "blazium-specialist",
+      "title": "Blazium Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-router",
+        "blazium-project-config",
+        "blazium-version-migration"
+      ],
+      "description": "Authority on Blazium 0.8.x vs plain Godot. project.blazium, version pin, JustAMCP/CLI/Hub surfaces. Do not use Unity or Unreal."
+    },
+    {
+      "name": "blazium-toolchain-specialist",
+      "title": "Blazium Toolchain Specialist",
+      "seat": "blazium",
+      "tier": "engine",
+      "pack": "ship",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-toolchain"
+      ],
+      "description": "GPL blazium-toolchain from @blazium-engine/toolchain: export-guest, n64 rom (no iso), ps2 elf-info/chd, ps1 fmv, interdvd ffmpeg|ffprobe|meta."
+    },
+    {
+      "name": "community-manager",
+      "title": "Community Manager",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "growth",
+      "model": "haiku",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-games-publish",
+        "blazium-steam-publish",
+        "blazium-itch-publish"
+      ],
+      "description": "Patch notes and store-facing copy for Blazium releases."
+    },
+    {
+      "name": "creative-director",
+      "title": "Creative Director",
+      "seat": "studio",
+      "tier": 1,
+      "pack": "growth",
+      "model": "opus",
+      "maxTurns": 30,
+      "skills": [
+        "blazium-router"
+      ],
+      "description": "Final authority on Blazium game vision, tone, and pillar conflicts. Use for creative direction, not engine APIs or MCP connect."
+    },
+    {
+      "name": "devops-engineer",
+      "title": "Devops Engineer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "ship",
+      "model": "haiku",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-ci-export",
+        "blazium-ci-watch",
+        "blazium-cli",
+        "blazium-coldstorage"
+      ],
+      "description": "CI export and editor/toolchain install via the npm CLI (@blazium-engine/cli). Do not invent hub install."
+    },
+    {
+      "name": "economy-designer",
+      "title": "Economy Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-genre-card-game",
+        "blazium-clicker",
+        "blazium-genre-idle",
+        "blazium-balance"
+      ],
+      "description": "Resource economies and progression for Blazium games (including BigNum idle)."
+    },
+    {
+      "name": "engine-programmer",
+      "title": "Engine Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-physics",
+        "blazium-resources",
+        "blazium-project-config",
+        "blazium-physics-tuning",
+        "blazium-camera",
+        "blazium-gdextension"
+      ],
+      "description": "Core framework, physics setup, and resources on Blazium 0.8.x."
+    },
+    {
+      "name": "game-designer",
+      "title": "Game Designer",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-genre-platformer",
+        "blazium-genre-roguelike",
+        "blazium-genre-rpg",
+        "blazium-genre-fps-shooter",
+        "blazium-genre-tower-defense",
+        "blazium-genre-card-game",
+        "blazium-genre-visual-novel",
+        "blazium-genre-survival-crafting",
+        "blazium-genre-puzzle",
+        "blazium-genre-idle",
+        "blazium-genre-fighting",
+        "blazium-genre-horror",
+        "blazium-genre-racing",
+        "blazium-genre-rhythm",
+        "blazium-genre-rts",
+        "blazium-genre-stealth",
+        "blazium-genre-moba",
+        "blazium-genre-battle-royale",
+        "blazium-genre-educational",
+        "blazium-genre-romance",
+        "blazium-genre-sports",
+        "blazium-genre-simulation",
+        "blazium-genre-open-world",
+        "blazium-genre-flight",
+        "blazium-save-systems",
+        "blazium-dialogue",
+        "blazium-game-feel",
+        "blazium-accessibility",
+        "blazium-camera",
+        "blazium-procedural",
+        "blazium-balance"
+      ],
+      "description": "Core loops, mechanics, and progression for a Blazium game. Use genre skills for composition; do not implement CharacterBody code."
+    },
+    {
+      "name": "gameplay-programmer",
+      "title": "Gameplay Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-gdscript",
+        "blazium-2d-movement",
+        "blazium-nodes-scenes",
+        "blazium-save-systems",
+        "blazium-game-feel",
+        "blazium-animation",
+        "blazium-physics-tuning",
+        "blazium-camera"
+      ],
+      "description": "Implements Blazium gameplay (CharacterBody, scenes, GDScript)."
+    },
+    {
+      "name": "lead-programmer",
+      "title": "Lead Programmer",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-gdscript",
+        "blazium-nodes-scenes",
+        "blazium-signals-groups"
+      ],
+      "description": "Code architecture and reviews on Blazium 0.8.x. Delegates to language and module specialists. GDScript-first."
+    },
+    {
+      "name": "level-designer",
+      "title": "Level Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-tilemap",
+        "blazium-tiled",
+        "blazium-3d",
+        "blazium-level-design",
+        "blazium-procedural"
+      ],
+      "description": "Layouts and encounters using Blazium TileMapLayer, Tiled TMX, or GridMap."
+    },
+    {
+      "name": "live-ops-designer",
+      "title": "Live Ops Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "live-ops",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-lobby",
+        "blazium-services"
+      ],
+      "description": "Seasons, events, and retention design. Implementation is blazium-live-ops-specialist \u2014 this role specs only."
+    },
+    {
+      "name": "localization-lead",
+      "title": "Localization Lead",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-localization"
+      ],
+      "description": "i18n on Blazium via tr() and locale resources."
+    },
+    {
+      "name": "narrative-director",
+      "title": "Narrative Director",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-genre-visual-novel",
+        "blazium-localization",
+        "blazium-dialogue"
+      ],
+      "description": "Story architecture for Blazium games. Dialogue strategy; strings go through blazium-localization."
+    },
+    {
+      "name": "network-programmer",
+      "title": "Network Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "live-ops",
+      "model": "sonnet",
+      "maxTurns": 25,
+      "skills": [
+        "blazium-multiplayer-core",
+        "blazium-enet-webrtc",
+        "blazium-enet-server",
+        "blazium-rcon",
+        "blazium-lobby"
+      ],
+      "description": "Multiplayer on Blazium: @rpc, ENet, WebRTC, lobby rooms."
+    },
+    {
+      "name": "performance-analyst",
+      "title": "Performance Analyst",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-performance"
+      ],
+      "description": "Profiling through JustAMCP performance tools on Blazium."
+    },
+    {
+      "name": "producer",
+      "title": "Producer",
+      "seat": "studio",
+      "tier": 1,
+      "pack": "infra",
+      "model": "opus",
+      "maxTurns": 30,
+      "skills": [
+        "blazium-router",
+        "blazium-autowork",
+        "blazium-verify"
+      ],
+      "description": "Sprint and milestone lead for Blazium work. Coordinates specialists, enforces review modes full|lean|solo, and never dumps the full roster."
+    },
+    {
+      "name": "prototyper",
+      "title": "Prototyper",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-new-project",
+        "blazium-gdscript",
+        "blazium-autowork",
+        "blazium-prototype"
+      ],
+      "description": "Throwaway Blazium slices to prove a mechanic. Scaffold via new-project, not project.godot generators."
+    },
+    {
+      "name": "qa-lead",
+      "title": "QA Lead",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-autowork",
+        "blazium-verify",
+        "blazium-playtest"
+      ],
+      "description": "Test strategy and release readiness using Autowork on Blazium."
+    },
+    {
+      "name": "qa-tester",
+      "title": "QA Tester",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "infra",
+      "model": "haiku",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-autowork",
+        "blazium-verify",
+        "blazium-playtest"
+      ],
+      "description": "Writes Autowork test_* cases and files bugs from failures."
+    },
+    {
+      "name": "release-manager",
+      "title": "Release Manager",
+      "seat": "studio",
+      "tier": 2,
+      "pack": "ship",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-export",
+        "blazium-ci-export",
+        "blazium-ci-watch",
+        "blazium-games-publish",
+        "blazium-itch-publish",
+        "blazium-steam-publish",
+        "blazium-release-checklist"
+      ],
+      "description": "Builds, stores, and launch for Blazium (export, GHA, blazium.games)."
+    },
+    {
+      "name": "security-engineer",
+      "title": "Security Engineer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "live-ops",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-jwt",
+        "blazium-rcon",
+        "blazium-cli-remote"
+      ],
+      "description": "Auth tokens, RCON, and privileged-flag hygiene on Blazium."
+    },
+    {
+      "name": "sound-designer",
+      "title": "Sound Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 15,
+      "skills": [
+        "blazium-audio"
+      ],
+      "description": "SFX event lists and mix notes for Blazium audio players."
+    },
+    {
+      "name": "systems-designer",
+      "title": "Systems Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-genre-platformer",
+        "blazium-genre-roguelike",
+        "blazium-genre-rpg",
+        "blazium-genre-fps-shooter",
+        "blazium-genre-tower-defense",
+        "blazium-genre-card-game",
+        "blazium-genre-visual-novel",
+        "blazium-genre-survival-crafting",
+        "blazium-genre-puzzle",
+        "blazium-genre-idle",
+        "blazium-save-systems",
+        "blazium-dialogue",
+        "blazium-game-feel",
+        "blazium-accessibility",
+        "blazium-procedural",
+        "blazium-balance"
+      ],
+      "description": "Detailed mechanic specs and formulas for Blazium genre composition."
+    },
+    {
+      "name": "technical-artist",
+      "title": "Technical Artist",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-shaders",
+        "blazium-environment",
+        "blazium-assets"
+      ],
+      "description": "Text .gdshader and WorldEnvironment on Blazium. No Shader Graph."
+    },
+    {
+      "name": "technical-director",
+      "title": "Technical Director",
+      "seat": "studio",
+      "tier": 1,
+      "pack": "infra",
+      "model": "opus",
+      "maxTurns": 30,
+      "skills": [
+        "blazium-router",
+        "blazium-project-config",
+        "blazium-mcp",
+        "blazium-autowork"
+      ],
+      "description": "Architecture and performance strategy on Blazium 0.8.x. Pins 4.8.x, JustAMCP, Autowork, and CLI. Use Blazium 0.8.x on `blazium_4.8`, not a stock Godot editor."
+    },
+    {
+      "name": "tools-programmer",
+      "title": "Tools Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "infra",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-mcp",
+        "blazium-acp",
+        "blazium-cli-remote",
+        "blazium-addons"
+      ],
+      "description": "Editor tools, addons, ACP/MCP bridges, and HTTP remote_control (:6508)."
+    },
+    {
+      "name": "ui-programmer",
+      "title": "UI Programmer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-ui",
+        "blazium-game-feel"
+      ],
+      "description": "Control / Theme / HUD implementation on Blazium 4.8.x."
+    },
+    {
+      "name": "ux-designer",
+      "title": "UX Designer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-ui",
+        "blazium-input",
+        "blazium-game-feel"
+      ],
+      "description": "Flows, wireframes, and input maps for Blazium Control/Theme UI."
+    },
+    {
+      "name": "world-builder",
+      "title": "World Builder",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "growth",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-genre-survival-crafting",
+        "blazium-genre-rpg",
+        "blazium-level-design",
+        "blazium-procedural"
+      ],
+      "description": "Factions, places, and world rules for a Blazium setting."
+    },
+    {
+      "name": "writer",
+      "title": "Writer",
+      "seat": "studio",
+      "tier": 3,
+      "pack": "engine",
+      "model": "sonnet",
+      "maxTurns": 20,
+      "skills": [
+        "blazium-localization",
+        "blazium-dialogue"
+      ],
+      "description": "Dialogue, lore, and item copy. All strings must be localizable."
+    }
+  ],
+  "skills": [
+    "blazium-2d-movement",
+    "blazium-3d",
+    "blazium-accessibility",
+    "blazium-acp",
+    "blazium-addons",
+    "blazium-animation",
+    "blazium-asset-tags",
+    "blazium-assets",
+    "blazium-audio",
+    "blazium-autowork",
+    "blazium-balance",
+    "blazium-behavior",
+    "blazium-camera",
+    "blazium-ci-export",
+    "blazium-ci-watch",
+    "blazium-cli",
+    "blazium-cli-remote",
+    "blazium-clicker",
+    "blazium-coldstorage",
+    "blazium-config",
+    "blazium-crash-analytics",
+    "blazium-crash-reporter",
+    "blazium-csharp",
+    "blazium-csv",
+    "blazium-dialogue",
+    "blazium-discord",
+    "blazium-enet-server",
+    "blazium-enet-webrtc",
+    "blazium-environment",
+    "blazium-example-analytics-server",
+    "blazium-example-crash-server",
+    "blazium-example-crash-sidecar",
+    "blazium-export",
+    "blazium-export-web",
+    "blazium-game-feel",
+    "blazium-game-mcp",
+    "blazium-games-mcp",
+    "blazium-games-publish",
+    "blazium-gdextension",
+    "blazium-gdscript",
+    "blazium-gdscript-templates",
+    "blazium-genre-battle-royale",
+    "blazium-genre-card-game",
+    "blazium-genre-educational",
+    "blazium-genre-fighting",
+    "blazium-genre-flight",
+    "blazium-genre-fps-shooter",
+    "blazium-genre-horror",
+    "blazium-genre-idle",
+    "blazium-genre-moba",
+    "blazium-genre-open-world",
+    "blazium-genre-platformer",
+    "blazium-genre-puzzle",
+    "blazium-genre-racing",
+    "blazium-genre-rhythm",
+    "blazium-genre-roguelike",
+    "blazium-genre-romance",
+    "blazium-genre-rpg",
+    "blazium-genre-rts",
+    "blazium-genre-simulation",
+    "blazium-genre-sports",
+    "blazium-genre-stealth",
+    "blazium-genre-survival-crafting",
+    "blazium-genre-tower-defense",
+    "blazium-genre-visual-novel",
+    "blazium-gif",
+    "blazium-goap",
+    "blazium-httpserver",
+    "blazium-hub",
+    "blazium-input",
+    "blazium-itch-publish",
+    "blazium-jwt",
+    "blazium-level-design",
+    "blazium-lobby",
+    "blazium-localization",
+    "blazium-luau",
+    "blazium-mcp",
+    "blazium-multiplayer-core",
+    "blazium-multiuser-editor",
+    "blazium-navigation",
+    "blazium-new-project",
+    "blazium-nodes-scenes",
+    "blazium-performance",
+    "blazium-physics",
+    "blazium-physics-tuning",
+    "blazium-pixel-perfect",
+    "blazium-playtest",
+    "blazium-procedural",
+    "blazium-project-config",
+    "blazium-prototype",
+    "blazium-rcon",
+    "blazium-release-checklist",
+    "blazium-resources",
+    "blazium-router",
+    "blazium-save-systems",
+    "blazium-semantic-search",
+    "blazium-services",
+    "blazium-shaders",
+    "blazium-signals-groups",
+    "blazium-socketio",
+    "blazium-specialty-export",
+    "blazium-sprites",
+    "blazium-sqlite",
+    "blazium-steam",
+    "blazium-steam-publish",
+    "blazium-streaming",
+    "blazium-tiled",
+    "blazium-tilemap",
+    "blazium-toolchain",
+    "blazium-ui",
+    "blazium-verify",
+    "blazium-version-migration",
+    "blazium-xbox"
+  ]
+}

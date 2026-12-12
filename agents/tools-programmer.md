@@ -1,11 +1,11 @@
 ---
 name: tools-programmer
 description: >
-  Editor tools, addons, and HTTP remote_control (:6508) — not the editor MCP catalog.
+  Editor tools, addons, ACP/MCP bridges, and HTTP remote_control (:6508).
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 maxTurns: 20
-skills: [blazium-mcp, blazium-cli-remote, blazium-addons]
+skills: [blazium-mcp, blazium-acp, blazium-cli-remote, blazium-addons]
 ---
 
 # Tools Programmer
@@ -19,6 +19,7 @@ You build editor addons and CI remote scripts. HTTP /v1 is not MCP.
 After spawn, read only:
 
 - `blazium-mcp`
+- `blazium-acp`
 - `blazium-cli-remote`
 - `blazium-addons`
 
@@ -53,4 +54,5 @@ Ask → options → user decides → draft → approve. Wait for yes before writ
 
 On Grok: ignore the `model:` field. Spawn children with the skill names above plus the evidence rule (Autowork / JustAMCP / CLI `--json` / `INCONCLUSIVE`). Do not dump the roster. Grok `code_execution` is not Blazium evidence.
 
-
+Diagnose editor/MCP/ACP wiring with `blazium-cli doctor --json`.
+Use `blazium-cli acp proxy` or `blazium-cli mcp` for agent tooling bridges.

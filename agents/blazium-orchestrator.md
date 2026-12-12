@@ -59,9 +59,11 @@ On Grok: ignore the `model:` field. Spawn children with the skill names above pl
 | Design | producer, creative-director, game-designer, art-director |
 | Prototype | producer, prototyper, blazium-specialist, blazium-gdscript-specialist, blazium-autowork-specialist |
 | Development | producer + classifier row (max two more specialists) |
+| Verify | producer, blazium-autowork-specialist, qa-tester (Autowork + debugger RPC + playtest evidence) |
+| Readonly | technical-director, blazium-specialist (inspection only; pair with `blazium-cli mcp --read-only`) |
 
 Empty tree → `blazium-new-project`. Never dump the roster. After a ship
 push the user asked to watch, producer may spawn `blazium-ci-watcher`.
 Grok: ignore `model:`. Child prompts must include skills to read and
-evidence (Autowork / JustAMCP / CLI `--json` / INCONCLUSIVE).
+evidence (Autowork / JustAMCP / Code-Mode `blazium-cli mcp` / CLI `--json` / INCONCLUSIVE).
 Idle games → `blazium-genre-idle`. BigNum-only → `blazium-clicker`.

@@ -52,5 +52,7 @@ Ask → options → user decides → draft → approve. Wait for yes before writ
 
 On Grok: ignore the `model:` field. Spawn children with the skill names above plus the evidence rule (Autowork / JustAMCP / CLI `--json` / `INCONCLUSIVE`). Do not dump the roster. Grok `code_execution` is not Blazium evidence.
 
-`--json` / `--quiet`. Incremental `--help`. `--dry-run` only on
-`upgrade` and `update apply`. No `hub install`.
+`--json` / `--quiet` / `--format table|markdown`. Incremental `--help`.
+Diagnostics & skills: `blazium-cli doctor`, `skill install|mcp-setup|acp-setup`.
+Agent bridges: `blazium-cli mcp|js|api` and `blazium-cli acp|agent`.
+`--dry-run` only on `upgrade` and `update apply`. No `hub install`.
