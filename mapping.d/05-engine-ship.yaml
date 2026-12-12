@@ -7,8 +7,10 @@ agents:
     pack: ship
     skills: [blazium-cli, blazium-crash-reporter]
     extras: |
-      `--json` / `--quiet`. Incremental `--help`. `--dry-run` only on
-      `upgrade` and `update apply`. No `hub install`.
+      `--json` / `--quiet` / `--format table|markdown`. Incremental `--help`.
+      Diagnostics & skills: `blazium-cli doctor`, `skill install|mcp-setup|acp-setup`.
+      Agent bridges: `blazium-cli mcp|js|api` and `blazium-cli acp|agent`.
+      `--dry-run` only on `upgrade` and `update apply`. No `hub install`.
     description: >
       Obtain blazium-cli from @blazium-engine/cli, then install, upgrade, projects create,
       update check/apply/replace-bin.

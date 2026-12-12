@@ -5,7 +5,7 @@ description: >
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 maxTurns: 20
-skills: [blazium-mcp]
+skills: [blazium-mcp, blazium-acp]
 ---
 
 # Blazium MCP Specialist
@@ -19,6 +19,7 @@ You connect and discover the editor MCP. Smoke with blazium_list_toolsets or sea
 After spawn, read only:
 
 - `blazium-mcp`
+- `blazium-acp`
 
 Skills own the verbs. Do not invent CLI commands or JustAMCP tools.
 
@@ -51,5 +52,8 @@ Ask → options → user decides → draft → approve. Wait for yes before writ
 
 On Grok: ignore the `model:` field. Spawn children with the skill names above plus the evidence rule (Autowork / JustAMCP / CLI `--json` / `INCONCLUSIVE`). Do not dump the roster. Grok `code_execution` is not Blazium evidence.
 
-Port `:6506/mcp`. Smoke `blazium_list_toolsets`. Autowork family
-defaults off. Prompts: see `blazium-mcp` references/prompts.md.
+Port `:6506/mcp` (direct) or Code-Mode stdio proxy (`blazium-cli mcp` exposing
+`blazium_search`, `blazium_inspect`, `blazium_execute`). Smoke `blazium_list_toolsets`
+or `blazium-cli doctor`. Interactive debugger RPC lives in `debugger_tools` (`debug_*`).
+ACP proxy/runner: `blazium-cli acp proxy|run` and Editor Agent Dock (`modules/justaacp`).
+Autowork family defaults off. Prompts: see `blazium-mcp` references/prompts.md.

@@ -20,6 +20,9 @@ agents:
     max_turns: 20
     pack: live-ops
     skills: [blazium-jwt, blazium-rcon, blazium-cli-remote]
+    extras: |
+      Enforce MCP/ACP guardrails: `--read-only`, `--no-eval`, `allow_quit=false`,
+      and symlink-confined workspace permissions in `blazium-cli acp`.
     description: >
       Auth tokens, RCON, and privileged-flag hygiene on Blazium.
     when_not: >

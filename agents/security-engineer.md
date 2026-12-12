@@ -53,4 +53,5 @@ Ask → options → user decides → draft → approve. Wait for yes before writ
 
 On Grok: ignore the `model:` field. Spawn children with the skill names above plus the evidence rule (Autowork / JustAMCP / CLI `--json` / `INCONCLUSIVE`). Do not dump the roster. Grok `code_execution` is not Blazium evidence.
 
-
+Enforce MCP/ACP guardrails: `--read-only`, `--no-eval`, `allow_quit=false`,
+and symlink-confined workspace permissions in `blazium-cli acp`.
