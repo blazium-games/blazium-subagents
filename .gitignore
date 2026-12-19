@@ -2,6 +2,7 @@
 .cursor/agents/
 .codex/agents/
 .agents/agents/
+.grok/agents/
 __pycache__/
 *.py[cod]
 # Local secrets — never commit
