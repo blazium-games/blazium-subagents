@@ -1,32 +1,139 @@
+<p align="center">
+  <img src="docs/media/banner.png" alt="Blazium Subagents: a 51-agent game studio for your AI assistant" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@blazium-engine/subagents">npm</a> ·
+  <a href="GETTING-STARTED.md">Getting started</a> ·
+  <a href="AGENTS.md">The roster</a> ·
+  <a href="https://github.com/blazium-games/blazium-skills">Blazium Skills</a> ·
+  <a href="https://blazium.app/ai-agents">Website</a> ·
+  <a href="https://blazium.app/chat">Discord</a>
+</p>
+
 # Blazium Subagents
 
-A Blazium-only studio roster. **49 working studio/engine agents** plus a
-routing **orchestrator** and **`blazium-ci-watcher`**.
+Blazium Subagents gives your AI coding assistant a game studio. Instead of one general assistant guessing at your Blazium project, you get **51 focused agents**: a producer, directors, designers, programmers, artists and QA, plus specialists for Blazium itself (GDScript, Luau, the editor's MCP server, Autowork tests, exports, Hub, CI).
 
-[GETTING-STARTED.md](GETTING-STARTED.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) · [GROK.md](GROK.md)
+You talk to one of them, the **orchestrator**. It looks at your project, picks a way of working, and calls in only the two or three agents the job needs. Each agent reads only the [Blazium skills](https://github.com/blazium-games/blazium-skills) it is responsible for, so answers stay on the real `blazium_4.8` APIs instead of guesses.
 
-Baseline: **Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`)**. GDScript-first. Skills live in
-[blazium-skills](https://github.com/blazium-games/blazium-skills). Do not apply
-non-`blazium_4.8` APIs. Do not use Unity or Unreal.
+Works with **Claude Code, Cursor, Codex and Grok**. Baseline: **Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`)**, GDScript first. MIT licensed.
 
-This roster publishes its own semver to [subagents.json](https://cdn.blazium.app/subagents/subagents.json).
+<p align="center">
+  <img src="docs/media/subagents-tour.gif" alt="Installing the agents into a game project and reading the orchestrator" width="100%">
+</p>
 
-## Blazium Engine
+<sub>A real terminal session: installing the agents and skills from npm into a game project, copying the agents into <code>.claude/agents</code>, and reading the orchestrator. <a href="docs/media/subagents-tour.mp4">MP4 version</a>.</sub>
+
+## How it works
+
+![How the studio agents work](docs/media/how-it-works.png)
+
+1. **You ask** in your AI tool, for example "add a double jump and test it". In Claude Code you can start with `/start`.
+2. **The orchestrator** checks for `project.blazium` and picks a mode. It never writes gameplay itself.
+3. **The mode** decides who joins:
+
+   | Mode | Who is involved |
+   |------|-----------------|
+   | Design | producer, creative-director, game-designer, art-director |
+   | Prototype | producer, prototyper, blazium-specialist, blazium-gdscript-specialist, blazium-autowork-specialist |
+   | Development | producer plus at most two specialists picked for the task |
+   | Verify | producer, blazium-autowork-specialist, qa-tester (Autowork, debugger and playtest evidence) |
+   | Readonly | technical-director, blazium-specialist (look, don't touch) |
+
+4. **Each agent loads only its own skills**, listed at the top of its file. Skills own the commands; agents never invent CLI flags or MCP tools.
+
+## Who is in the studio
+
+| Group | Agents |
+|-------|--------|
+| Router | `blazium-orchestrator` |
+| Directors | `creative-director`, `technical-director`, `producer` |
+| Leads | `game-designer`, `lead-programmer`, `art-director`, `audio-director`, `narrative-director`, `qa-lead`, `release-manager`, `localization-lead` |
+| Design | `systems-designer`, `level-designer`, `economy-designer`, `ux-designer`, `world-builder`, `writer`, `live-ops-designer` |
+| Engineering | `gameplay-programmer`, `engine-programmer`, `ai-programmer`, `network-programmer`, `tools-programmer`, `ui-programmer`, `technical-artist`, `performance-analyst`, `security-engineer`, `analytics-engineer`, `prototyper` |
+| Craft and QA | `sound-designer`, `qa-tester`, `accessibility-specialist`, `devops-engineer`, `community-manager` |
+| Blazium specialists | `blazium-specialist`, `blazium-gdscript-specialist`, `blazium-luau-specialist`, `blazium-csharp-specialist`, `blazium-shader-specialist`, `blazium-mcp-specialist`, `blazium-game-mcp-specialist`, `blazium-autowork-specialist`, `blazium-cli-specialist`, `blazium-hub-specialist`, `blazium-export-specialist`, `blazium-toolchain-specialist`, `blazium-live-ops-specialist`, `blazium-content-specialist`, `blazium-modules-specialist` |
+| Operations | `blazium-ci-watcher` |
+
+Full descriptions are in [AGENTS.md](AGENTS.md). Every agent is generated from [mapping.yaml](mapping.yaml).
+
+## Install
+
+You need the agents **and** the skills they read.
+
+**1. Add the skills** to your AI tool (once per machine):
+
+```text
+# Claude Code
+/plugin marketplace add blazium-games/blazium-skills
+/plugin install blazium@blazium-skills
+
+# Codex
+codex plugin marketplace add blazium-games/blazium-skills
+```
+
+In Cursor, add `blazium-games/blazium-skills` as a marketplace and install `blazium`. Grok reads the Claude marketplace; see [GROK.md](GROK.md).
+
+**2. Add the agents** to your game project:
+
+```bash
+npm install --save-dev @blazium-engine/subagents
+```
+
+Then copy or link `node_modules/@blazium-engine/subagents/agents` to the folder your tool reads:
+
+| Tool | Folder |
+|------|--------|
+| Claude Code | `.claude/agents/` |
+| Cursor | `.cursor/agents/` |
+| Codex | `.codex/agents/` or `.agents/agents/` |
+| Grok | `.grok/agents/` |
+
+On Grok you can also paste a single agent file in as the system prompt. Grok ignores the `model:` line.
+
+**3. Start.** Ask the orchestrator for something, or run `/start` in Claude Code. `/help` prints the roster and `/setup-blazium` pins the project to Blazium 0.8.x.
+
+Zip packs for each host are also on the CDN: [subagents.json](https://cdn.blazium.app/subagents/subagents.json).
+
+## Ground rules every agent follows
+
+- Use only APIs that exist on `blazium_4.8`. No Unity, Unreal, town-sdk or DDD.
+- Keep the team small: the producer plus at most two specialists while developing.
+- Prove changes with Autowork tests, the editor's MCP server or the debugger, not by guessing.
+- Never mix up the editor MCP port **6506**, the game MCP **6507**, remote control **6508**, Hub **39218**, and Blazium Games cloud tools.
+
+## For contributors
+
+Change agents in [mapping.yaml](mapping.yaml), not by hand-editing `agents/*.md`, then run:
+
+```bash
+python scripts/generate_agents.py
+python scripts/validate_agents.py
+python scripts/install_links.py      # links agents/ into .claude, .cursor, .codex, .agents and .grok
+python scripts/gen_acp_manifest.py   # optional: refresh acp/manifest.json
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## Part of Blazium
+
+### Blazium Engine
 
 [Blazium Engine](https://blazium.app) is the free MIT game engine. The editor and the tools in the table below belong to it. `blazium-cli` installs editors, manages projects, remote-controls a running editor, and deploys to Steam and itch.io. Two lines ship: `blazium-dev` is the Godot 4.3+ line, and `blazium_4.8` is the Godot 4.8+ line. Hub, the crash reporter, skills, and subagents track `blazium_4.8`.
 
-## Blazium Games
+### Blazium Games
 
 [Blazium Games](https://blazium.games) is a separate store, operated by Divine Games, Inc. It is the platform for playing and publishing games, applications, mods, and assets. A game on that store does not have to be made with the Blazium engine, and the engine does not require that store. `chauffeur` is the only upload tool for Blazium Games. Docs are at [docs.blazium.games](https://docs.blazium.games).
 
-## Community
+### Community
 
 - Official website: [https://blazium.app/](https://blazium.app/)
 - IndieDB blog: [https://www.indiedb.com/engines/blazium-engine](https://www.indiedb.com/engines/blazium-engine)
 - Official community: [Discord](https://blazium.app/chat)
 - Docs: [docs.blazium.app](https://docs.blazium.app)
 
-## Ecosystem
+### Ecosystem
 
 | Product | Role | Release |
 |---------|------|---------|
@@ -42,57 +149,6 @@ This roster publishes its own semver to [subagents.json](https://cdn.blazium.app
 
 How this engine differs from Godot, Redot, Unity, and Unreal is in the [engine README](https://github.com/blazium-games/blazium).
 
-## Install
+## License
 
-```text
-npm install @blazium-engine/subagents
-```
-
-The package contains `agents/`, this README, and the MIT license. Host zip packs stay on the CDN catalog.
-
-Copy or link `agents/` into a game repo:
-
-```text
-.claude/agents/   ← Claude Code
-.cursor/agents/   ← Cursor
-.codex/agents/    ← Codex
-.agents/agents/   ← Codex (plugins layout)
-.grok/agents/     ← Grok
-```
-
-From this repository:
-
-```bash
-python scripts/install_links.py
-python scripts/validate_agents.py
-```
-
-Install [blazium-skills](https://github.com/blazium-games/blazium-skills) as a
-marketplace so listed `skills:` resolve. Grok also auto-reads the Claude
-marketplace; see [GROK.md](GROK.md).
-
-## How it works
-
-1. Start with `blazium-orchestrator` (or `/start`).
-2. Orchestrator reads `blazium-router` and picks design / prototype / development.
-3. `producer` spawns at most two more specialists in development mode.
-4. Each agent opens only the `blazium-*` skills in its frontmatter.
-
-Never mix editor MCP **6506**, game MCP **6507**, remote_control **6508**, Hub **39218**, and Games cloud.
-
-## Roster
-
-See [AGENTS.md](AGENTS.md) and [mapping.yaml](mapping.yaml).
-
-Studio seats use common production titles (`producer`, `gameplay-programmer`, …).
-Engine seats are Blazium specialists (`blazium-mcp-specialist`, `blazium-luau-specialist`, …).
-
-## Thin commands (Claude Code)
-
-| Skill | Role |
-|-------|------|
-| `/start` | Run the orchestrator |
-| `/help` | Print the roster |
-| `/setup-blazium` | Pin engine=`blazium` 0.8.x |
-
-On Grok, ignore frontmatter `model:` and paste one agent file as the specialist system prompt.
+MIT. See [LICENSE](LICENSE).
