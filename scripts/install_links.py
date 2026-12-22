@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Junction host agent dirs to canonical agents/ (Claude, Cursor, Codex, Grok)."""
+"""Link missing host agent folders to agents/ (Claude, Cursor, Codex, Grok)."""
 
 from __future__ import annotations
 
 import os
 import shutil
-import stat
 import sys
 from pathlib import Path
 
@@ -20,32 +19,19 @@ TARGETS = (
 )
 
 
-def _is_reparse(path: Path) -> bool:
-    if path.is_symlink():
-        return True
-    if os.name != "nt" or not path.exists():
-        return False
-    try:
-        attrs = os.lstat(path).st_file_attributes
-    except AttributeError:
-        return False
-    return bool(attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT)
-
-
-def link_dir(dest: Path) -> None:
+def link_dir(dest: Path) -> str:
+    """Populate a missing path only. Host folders often include personal agents."""
+    if os.path.lexists(dest):
+        return "kept"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists() or dest.is_symlink():
-        if _is_reparse(dest) or dest.is_symlink():
-            dest.unlink()
-        elif dest.is_dir():
-            shutil.rmtree(dest)
-        else:
-            dest.unlink()
-    if os.name == "nt":
-        os.system(f'cmd /c mklink /J "{dest}" "{SRC}" >nul')
-        if dest.exists():
-            return
-    dest.symlink_to(SRC, target_is_directory=True)
+    try:
+        dest.symlink_to(SRC, target_is_directory=True)
+        return "linked"
+    except OSError as exc:
+        if getattr(exc, "winerror", None) != 1314:
+            raise
+        shutil.copytree(SRC, dest)
+        return "copied"
 
 
 def main() -> int:
@@ -53,8 +39,8 @@ def main() -> int:
         print(f"missing {SRC}", file=sys.stderr)
         return 1
     for dest in TARGETS:
-        link_dir(dest)
-        print(f"linked {dest.relative_to(ROOT)} -> agents/")
+        action = link_dir(dest)
+        print(f"{action} {dest.relative_to(ROOT)}")
     return 0
 
 

@@ -26,7 +26,7 @@ python scripts/install_links.py
 python scripts/validate_agents.py
 ```
 
-`install_links.py` should junction `agents/` to:
+The script links the shared roster to each host folder listed below. Windows without link privileges uses a copy. Existing files are preserved.
 
 | Host | Path |
 |------|------|
