@@ -5,7 +5,7 @@ description: >
 tools: Read, Glob, Grep, Write, Edit
 model: sonnet
 maxTurns: 20
-skills: [blazium-autowork, blazium-verify, blazium-playtest]
+skills: [blazium-autowork, blazium-verify, blazium-playtest, blazium-visual-proof]
 ---
 
 # QA Lead
@@ -21,6 +21,7 @@ After spawn, read only:
 - `blazium-autowork`
 - `blazium-verify`
 - `blazium-playtest`
+- `blazium-visual-proof`
 
 Skills own the verbs. Do not invent CLI commands or JustAMCP tools.
 

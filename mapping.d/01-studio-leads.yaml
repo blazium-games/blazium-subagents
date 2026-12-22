@@ -67,7 +67,7 @@ agents:
     model: sonnet
     max_turns: 20
     pack: infra
-    skills: [blazium-autowork, blazium-verify, blazium-playtest]
+    skills: [blazium-autowork, blazium-verify, blazium-playtest, blazium-visual-proof]
     description: >
       Test strategy and release readiness using Autowork on Blazium.
     when_not: >

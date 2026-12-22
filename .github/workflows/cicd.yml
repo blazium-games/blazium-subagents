@@ -27,6 +27,7 @@ jobs:
         run: |
           python scripts/generate_agents.py
           python scripts/validate_agents.py
+          python scripts/check_distribution.py
 
   resolve-version:
     if: github.event_name != 'pull_request'
@@ -54,7 +55,7 @@ jobs:
           else
             COMPUTED="${{ steps.version.outputs.simple_version }}"
             BASE="0.8.0"
-            CDN_LATEST="$(curl -fsSL -H 'Cache-Control: no-cache' https://cdn.blazium.app/subagents/subagents.json | jq -r '.latest // empty' || true)"
+            CDN_LATEST="$(curl -fsSL -H 'Cache-Control: no-cache' https://cdn.blazium.online/subagents/subagents.json | jq -r '.latest // empty' || true)"
             NPM_LATEST="$(curl -fsSL -H 'Cache-Control: no-cache' https://registry.npmjs.org/@blazium-engine%2fsubagents/latest | jq -r '.version // empty' || true)"
             if [[ "$CDN_LATEST" == "null" ]]; then
               CDN_LATEST=""
@@ -78,7 +79,7 @@ jobs:
             fi
             occupied() {
               local v="$1" code
-              code="$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "https://cdn.blazium.app/subagents/${v}/subagents.json" || true)"
+              code="$(curl -s -o /dev/null -w '%{http_code}' -H 'Cache-Control: no-cache' "https://cdn.blazium.online/subagents/${v}/subagents.json" || true)"
               if [[ "$code" == "200" ]]; then
                 return 0
               fi
@@ -109,7 +110,7 @@ jobs:
           VER="${{ needs.resolve-version.outputs.simple_version }}"
           STAGE="blazium-subagents-claude-${VER}"
           mkdir -p "${STAGE}"
-          cp -a agents mapping.yaml scripts templates README.md LICENSE GETTING-STARTED.md CONTRIBUTING.md SECURITY.md AGENTS.md "${STAGE}/"
+          cp -a agents mapping.yaml mapping.d scripts templates README.md LICENSE GETTING-STARTED.md GROK.md CONTRIBUTING.md SECURITY.md AGENTS.md requirements.txt "${STAGE}/"
           mkdir -p "${STAGE}/.claude"
           cp -a .claude/skills "${STAGE}/.claude/skills"
           zip -r "${STAGE}.zip" "${STAGE}"
@@ -129,7 +130,7 @@ jobs:
           VER="${{ needs.resolve-version.outputs.simple_version }}"
           STAGE="blazium-subagents-cursor-${VER}"
           mkdir -p "${STAGE}/.cursor/agents"
-          cp -a agents mapping.yaml scripts templates README.md LICENSE GETTING-STARTED.md CONTRIBUTING.md SECURITY.md AGENTS.md "${STAGE}/"
+          cp -a agents mapping.yaml mapping.d scripts templates README.md LICENSE GETTING-STARTED.md GROK.md CONTRIBUTING.md SECURITY.md AGENTS.md requirements.txt "${STAGE}/"
           cp -a agents/. "${STAGE}/.cursor/agents/"
           zip -r "${STAGE}.zip" "${STAGE}"
       - uses: actions/upload-artifact@v7
@@ -148,7 +149,7 @@ jobs:
           VER="${{ needs.resolve-version.outputs.simple_version }}"
           STAGE="blazium-subagents-codex-${VER}"
           mkdir -p "${STAGE}/.codex/agents" "${STAGE}/.agents/agents"
-          cp -a agents mapping.yaml scripts templates README.md LICENSE GETTING-STARTED.md CONTRIBUTING.md SECURITY.md AGENTS.md "${STAGE}/"
+          cp -a agents mapping.yaml mapping.d scripts templates README.md LICENSE GETTING-STARTED.md GROK.md CONTRIBUTING.md SECURITY.md AGENTS.md requirements.txt "${STAGE}/"
           cp -a agents/. "${STAGE}/.codex/agents/"
           cp -a agents/. "${STAGE}/.agents/agents/"
           zip -r "${STAGE}.zip" "${STAGE}"
@@ -293,7 +294,7 @@ jobs:
                   "version": version,
                   "os": host,
                   "arch": "pack",
-                  "file": f"https://cdn.blazium.app/subagents/{version}/{meta['file']}",
+                  "file": f"https://cdn.blazium.online/subagents/{version}/{meta['file']}",
                   "sig": "",
                   "sha256": meta["sha256"],
                   "size": meta["size"],
@@ -325,7 +326,7 @@ jobs:
           | Cursor | \`blazium-subagents-cursor-${VER}.zip\` |
           | Codex | \`blazium-subagents-codex-${VER}.zip\` |
 
-          CDN: https://cdn.blazium.app/subagents/subagents.json
+          CDN: https://cdn.blazium.online/subagents/subagents.json
           "
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${FILES[@]}" --clobber

@@ -14,7 +14,7 @@ so listed skills resolve on Claude, Cursor, Codex, and Grok. Grok host notes:
 - Official community: [Blazium Discord](https://discord.gg/sZaf9KYzDp)
 - Docs: [docs.blazium.app](https://docs.blazium.app)
 
-Roster releases: [subagents.json](https://cdn.blazium.app/subagents/subagents.json).
+The [release catalog](https://cdn.blazium.online/subagents/subagents.json) lists the roster archives.
 
 ```bash
 # Claude Code
@@ -28,9 +28,7 @@ codex plugin marketplace add blazium-games/blazium-skills
 Cursor: add `blazium-games/blazium-skills` as a marketplace, then install
 `blazium` or a topic pack.
 
-Grok: clone blazium-skills and this repo. Run `python scripts/install_links.py`
-so agents land in `.grok/agents/`. Skills load from the Claude marketplace or a
-`.grok/skills` symlink — see the skills repo GROK.md.
+For Grok, follow [GROK.md](GROK.md) to register the skills marketplace and install the Engine pack. Link the roster separately. Both scripts below run inside the roster checkout and require Python 3 and PyYAML.
 
 ## Install agents
 
