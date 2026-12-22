@@ -9,6 +9,8 @@ Baseline: **Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`)**. GDScript-f
 [blazium-skills](https://github.com/blazium-games/blazium-skills). Read that
 repo's `GROK.md` first.
 
+Open [Grok setup](https://docs.blazium.games/docs/connectors#grok) for hosted OAuth and the [editor configuration](https://blazium.app/connectors#grok) for local projects. Keep your editor token in Grok’s private environment.
+
 ## Community
 
 - Official website: [https://blazium.app/](https://blazium.app/)
@@ -98,7 +100,7 @@ Idle composition is `blazium-genre-idle`. BigNum-only math stays on
 | Game JustAMCP | `:6507/mcp` | `blazium-game-mcp-specialist` |
 | remote_control | `:6508/v1` | `tools-programmer` / `blazium-cli-remote` |
 | Hub remote | `:39218` | `blazium-hub-specialist` |
-| Games cloud | `https://mcp.blazium.games/mcp` | `blazium-live-ops-specialist` |
+| Games cloud | `https://mcp.blazium.games/developer` or `https://mcp.blazium.games/player` | `blazium-live-ops-specialist` |
 
 ## Output / handoff
 
