@@ -17,6 +17,10 @@ repo's `GROK.md` first.
 
 ## Install
 
+First install the [Blazium Engine skill pack](https://github.com/blazium-games/blazium-skills/blob/main/GROK.md). The guide covers Grok's marketplace, local validation and plugin install commands. This separate roster supplies the roles that load those skills.
+
+Return to the **blazium-subagents** checkout to link the agent files. These scripts require Python 3 and PyYAML.
+
 ```bash
 python scripts/install_links.py
 python scripts/validate_agents.py
