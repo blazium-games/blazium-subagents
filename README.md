@@ -73,7 +73,7 @@ You need the agents **and** the skills they read.
 codex plugin marketplace add blazium-games/blazium-skills
 ```
 
-In Cursor, add `blazium-games/blazium-skills` as a marketplace and install `blazium`. Grok reads the Claude marketplace; see [GROK.md](GROK.md).
+In Cursor, add `blazium-games/blazium-skills` as a marketplace and install `blazium`. For the Grok marketplace and local installation steps, see [GROK.md](GROK.md).
 
 **2. Add the agents** to your game project:
 

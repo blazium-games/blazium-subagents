@@ -28,6 +28,7 @@ jobs:
           python scripts/generate_agents.py
           python scripts/validate_agents.py
           python scripts/check_distribution.py
+          python scripts/test_host_setup.py
 
   resolve-version:
     if: github.event_name != 'pull_request'
@@ -111,7 +112,8 @@ jobs:
           STAGE="blazium-subagents-claude-${VER}"
           mkdir -p "${STAGE}"
           cp -a agents mapping.yaml mapping.d scripts templates README.md LICENSE GETTING-STARTED.md GROK.md CONTRIBUTING.md SECURITY.md AGENTS.md requirements.txt "${STAGE}/"
-          mkdir -p "${STAGE}/.claude"
+          mkdir -p "${STAGE}/.claude/agents"
+          cp -a agents/. "${STAGE}/.claude/agents/"
           cp -a .claude/skills "${STAGE}/.claude/skills"
           zip -r "${STAGE}.zip" "${STAGE}"
       - uses: actions/upload-artifact@v7
@@ -187,12 +189,14 @@ jobs:
           python3 - <<'PY'
           import hashlib, json, os
           from pathlib import Path
+          from scripts.check_archive import check_archive
           version = os.environ["VERSION"]
           hosts = {}
           for host in ("claude", "cursor", "codex"):
               matches = list(Path("dist", host).glob("*.zip"))
               if len(matches) != 1:
                   raise SystemExit(f"{host}: expected 1 zip, found {matches}")
+              check_archive(matches[0], host)
               data = matches[0].read_bytes()
               hosts[host] = {
                   "file": matches[0].name,

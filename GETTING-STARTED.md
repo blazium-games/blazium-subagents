@@ -32,6 +32,8 @@ For Grok, follow [GROK.md](GROK.md) to register the skills marketplace and insta
 
 ## Install agents
 
+The helper links missing host folders to the roster. On Windows without link privileges it copies the files instead. It keeps existing folders, including files from a host archive. If your folder has customizations, compare and merge the files manually. A copied roster needs refreshing after an update.
+
 ```bash
 python scripts/install_links.py
 python scripts/validate_agents.py
