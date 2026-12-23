@@ -7,6 +7,8 @@ Install [blazium-skills](https://github.com/blazium-games/blazium-skills) first
 so listed skills resolve on Claude, Cursor, Codex, and Grok. Grok host notes:
 [GROK.md](GROK.md).
 
+Use [Blazium Engine connectors](https://blazium.app/connectors) to configure your local editor and test a read-only request. Store pages and purchases use [Blazium Games connectors](https://docs.blazium.games/docs/connectors) with separate account permissions.
+
 ## Community
 
 - Official website: [https://blazium.app/](https://blazium.app/)

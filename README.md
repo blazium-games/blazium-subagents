@@ -96,6 +96,20 @@ On Grok you can also paste a single agent file in as the system prompt. Grok ign
 
 The [release catalog](https://cdn.blazium.online/subagents/subagents.json) lists archives for Claude Code, Cursor and Codex. For Grok, follow [GROK.md](GROK.md) to install the Engine skills and link the roster.
 
+## Client connections
+
+<!-- generated from games_docs/connectors.json -->
+[Blazium Engine connectors](https://blazium.app/connectors) use a local editor and a private token. The table describes the CLI profiles. Plugin installation and agent rosters have separate client requirements.
+
+| Local editor | Client setup |
+| --- | --- |
+| Project MCP | [Claude Code](https://docs.blazium.games/docs/connectors#claude), [Codex CLI](https://docs.blazium.games/docs/connectors#codex), [Cursor](https://docs.blazium.games/docs/connectors#cursor), [VS Code with Copilot](https://docs.blazium.games/docs/connectors#vscode), [GitHub Copilot CLI](https://docs.blazium.games/docs/connectors#copilot), [Grok Build](https://docs.blazium.games/docs/connectors#grok), [Antigravity](https://docs.blazium.games/docs/connectors#antigravity), [OpenCode V2](https://docs.blazium.games/docs/connectors#opencode), [OpenCode V1](https://docs.blazium.games/docs/connectors#opencode-v1), [Devin Desktop and CLI](https://docs.blazium.games/docs/connectors#devin), [Kiro](https://docs.blazium.games/docs/connectors#kiro), [Gemini CLI](https://docs.blazium.games/docs/connectors#gemini), [Zed](https://docs.blazium.games/docs/connectors#zed), [Amp](https://docs.blazium.games/docs/connectors#amp), [Roo Code](https://docs.blazium.games/docs/connectors#roo) |
+| User-wide MCP only | [Goose](https://docs.blazium.games/docs/connectors#goose), [Cline CLI](https://docs.blazium.games/docs/connectors#cline), [Hermes Agent](https://docs.blazium.games/docs/connectors#hermes), [OpenClaw](https://docs.blazium.games/docs/connectors#openclaw) |
+| ACP presets | [Claude Code](https://docs.blazium.games/docs/connectors#claude), [Codex CLI](https://docs.blazium.games/docs/connectors#codex), [GitHub Copilot CLI](https://docs.blazium.games/docs/connectors#copilot), [Grok Build](https://docs.blazium.games/docs/connectors#grok), [Antigravity](https://docs.blazium.games/docs/connectors#antigravity), [OpenCode V2](https://docs.blazium.games/docs/connectors#opencode), [OpenCode V1](https://docs.blazium.games/docs/connectors#opencode-v1), [Kiro](https://docs.blazium.games/docs/connectors#kiro), [Hermes Agent](https://docs.blazium.games/docs/connectors#hermes), [Gemini CLI](https://docs.blazium.games/docs/connectors#gemini) |
+
+For store pages, builds and libraries, use the separate [Blazium Games connectors](https://docs.blazium.games/docs/connectors).
+<!-- end generated connectors -->
+
 ## Ground rules every agent follows
 
 - Use only APIs that exist on `blazium_4.8`. No Unity, Unreal, town-sdk or DDD.
