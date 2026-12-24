@@ -85,7 +85,7 @@ agents:
     extras: |
       LoginClient / LobbyClient are templates — verify nightly docs.
       Discord native SDK vs Embedded/Playables (`blazium-export-web`).
-      Games cloud is `https://mcp.blazium.games/mcp`, not `:6506`.
+      Games cloud is `https://mcp.blazium.games/developer` for your own games and `https://mcp.blazium.games/player` for a player account, not `:6506`.
     description: >
       Login, JWT, lobby, Steam, Discord, and Games cloud MCP (mcp.blazium.games).
       Not editor JustAMCP.
