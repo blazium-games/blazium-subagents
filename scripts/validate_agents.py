@@ -159,6 +159,10 @@ def main() -> int:
                 errors.append(f"{name} lists withdrawn/retired skill {skill}")
             elif published and skill not in published:
                 errors.append(f"{name} lists unpublished skill {skill}")
+        if "mcp.blazium.games/mcp" in text:
+            errors.append(f"{name}: uses the old hosted MCP address, name /developer or /player")
+        elif not all(f"https://mcp.blazium.games/{role}`" in text for role in ("developer", "player")):
+            errors.append(f"{name}: does not name both hosted MCP addresses")
         block = FRONT.search(text)
         if not block:
             errors.append(f"{name}: missing YAML frontmatter")

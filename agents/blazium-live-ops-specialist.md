@@ -52,10 +52,10 @@ Ask → options → user decides → draft → approve. Wait for yes before writ
 | Game JustAMCP | `:6507/mcp` | `blazium-game-mcp-specialist` |
 | remote_control | `:6508/v1` | `tools-programmer` / `blazium-cli` skill |
 | Hub remote | `:39218` | `blazium-hub-specialist` |
-| Games cloud | `https://mcp.blazium.games/mcp` | `blazium-live-ops-specialist` |
+| Games cloud | `https://mcp.blazium.games/developer` or `https://mcp.blazium.games/player` | `blazium-live-ops-specialist` |
 
 On Grok: ignore the `model:` field. Spawn children with the skill names above plus the evidence rule (Autowork / JustAMCP / CLI `--json` / `INCONCLUSIVE`). Do not dump the roster. Grok `code_execution` is not Blazium evidence.
 
 LoginClient / LobbyClient are templates — verify nightly docs.
 Discord native SDK vs Embedded/Playables (`blazium-export-web`).
-Games cloud is `https://mcp.blazium.games/mcp`, not `:6506`.
+Games cloud is `https://mcp.blazium.games/developer` for your own games and `https://mcp.blazium.games/player` for a player account, not `:6506`.
