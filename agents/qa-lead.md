@@ -12,7 +12,7 @@ skills: [blazium-autowork, blazium-verify, blazium-playtest, blazium-visual-proo
 
 You own the Autowork plan, triage, and go/no-go. Native Autowork only — no invented assert DSL.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 

@@ -12,7 +12,7 @@ skills: [blazium-shaders, blazium-environment, blazium-assets]
 
 You write .gdshader files and environment setups pinned to 4.8.x.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 

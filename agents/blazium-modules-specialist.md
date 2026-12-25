@@ -12,7 +12,7 @@ skills: [blazium-config, blazium-csv, blazium-httpserver, blazium-socketio, blaz
 
 You implement optional modules. Xbox is opt-in. Do not invent mcp.gd.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 

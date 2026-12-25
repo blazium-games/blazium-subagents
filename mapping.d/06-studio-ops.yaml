@@ -36,7 +36,7 @@ agents:
     model: sonnet
     max_turns: 20
     pack: live-ops
-    skills: [blazium-crash-analytics, blazium-example-analytics-server]
+    skills: [blazium-crash-analytics, blazium-example-analytics-server, blazium-analytics]
     description: >
       Telemetry and crash analytics on Blazium (official or self-hosted /v1/events).
     when_not: >

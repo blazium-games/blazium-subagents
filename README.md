@@ -17,7 +17,7 @@ Blazium Subagents gives your AI coding assistant a game studio. Instead of one g
 
 You talk to one of them, the **orchestrator**. It looks at your project, picks a way of working, and calls in only the two or three agents the job needs. Each agent reads only the [Blazium skills](https://github.com/blazium-games/blazium-skills) it is responsible for, so answers stay on the real `blazium_4.8` APIs instead of guesses.
 
-Works with **Claude Code, Cursor, Codex and Grok**. Baseline: **Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`)**, GDScript first. MIT licensed.
+Works with **Claude Code, Cursor, Codex and Grok**. Baseline: **Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`)**, GDScript first. MIT licensed.
 
 <p align="center">
   <img src="docs/media/subagents-tour.gif" alt="Installing the agents into a game project and reading the orchestrator" width="100%">

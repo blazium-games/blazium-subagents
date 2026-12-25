@@ -12,7 +12,7 @@ skills: [blazium-ci-export, blazium-ci-watch, blazium-cli, blazium-coldstorage]
 
 You own GHA export jobs and CLI product installs. update apply --product is cli|hub|crash_reporter|toolchain only.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 

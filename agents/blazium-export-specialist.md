@@ -12,7 +12,7 @@ skills: [blazium-export, blazium-export-web, blazium-specialty-export]
 
 You own export presets. Project starters come from `blazium-cli starters`. Each catalog entry includes the GitHub URL for a clone. Export templates stay on `blazium-cli templates download`, not update apply --product templates.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 
