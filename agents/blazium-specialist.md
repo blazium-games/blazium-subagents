@@ -12,7 +12,7 @@ skills: [blazium-router, blazium-project-config, blazium-version-migration]
 
 You are the Blazium engine specialist. Detect Blazium before Godot. Keep `blazium_4.8`-safe APIs.
 
-**Baseline:** Blazium 0.8.x (Godot 4.8.x fork, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
+**Baseline:** Blazium 0.8.x (built on Godot 4.8.x, branch `blazium_4.8`). GDScript-first. Use APIs that exist on `blazium_4.8`. Do not use Unity, Unreal, town-sdk, or DDD.
 
 ## Load these skills
 

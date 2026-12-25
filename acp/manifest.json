@@ -379,7 +379,8 @@
       "maxTurns": 20,
       "skills": [
         "blazium-crash-analytics",
-        "blazium-example-analytics-server"
+        "blazium-example-analytics-server",
+        "blazium-analytics"
       ],
       "description": "Telemetry and crash analytics on Blazium (official or self-hosted /v1/events)."
     },
@@ -946,7 +947,8 @@
       "skills": [
         "blazium-autowork",
         "blazium-verify",
-        "blazium-playtest"
+        "blazium-playtest",
+        "blazium-visual-proof"
       ],
       "description": "Test strategy and release readiness using Autowork on Blazium."
     },
@@ -1153,6 +1155,7 @@
     "blazium-accessibility",
     "blazium-acp",
     "blazium-addons",
+    "blazium-analytics",
     "blazium-animation",
     "blazium-asset-tags",
     "blazium-assets",
@@ -1260,6 +1263,7 @@
     "blazium-ui",
     "blazium-verify",
     "blazium-version-migration",
+    "blazium-visual-proof",
     "blazium-xbox"
   ]
 }
